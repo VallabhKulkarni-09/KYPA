@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Notification Mirror crypto vectors</title>
+  <script src="./error-capture.js"></script>
+</head>
+<body>
+  <pre id="result">NM_VECTOR_RESULT:WAITING</pre>
+  <script type="module">
+    import { runCryptoVectorTests } from './crypto-vectors-runner.js';
+
+    const out = document.getElementById('result');
+    try {
+      const response = await fetch('/shared/crypto-vectors.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`fetch vectors failed: ${response.status}`);
+      const vectorsFile = await response.json();
+      const summary = await runCryptoVectorTests(vectorsFile);
+      out.textContent = `NM_VECTOR_RESULT:PASS vectors=${summary.vectors} events=${summary.events}`;
+      document.title = 'PASS';
+    } catch (error) {
+      out.textContent = `NM_VECTOR_RESULT:FAIL ${error && error.stack ? error.stack : String(error)}`;
+      document.title = 'FAIL';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "protocolVersion": 1,
+  "description": "Public Notification Mirror v1 crypto test vectors. Deterministic fixture bytes only; never use these salts, prefixes or nonces in real sessions.",
+  "kdf": {
+    "alg": "PBKDF2-HMAC-SHA256",
+    "defaultIterations": 600000,
+    "minIterations": 100000,
+    "maxIterations": 2000000,
+    "saltBytes": 16,
+    "masterKeyBytes": 32
+  },
+  "hkdf": {
+    "alg": "HKDF-SHA256",
+    "salt": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "checkInfo": "nm-check-v1",
+    "eventsInfo": "nm-events-v1",
+    "keyBytes": 32
+  },
+  "aesGcm": {
+    "alg": "AES-256-GCM",
+    "keyBytes": 32,
+    "nonceBytes": 12,
+    "tagBytes": 16
+  },
+  "check": {
+    "plaintext": "nm-check-v1",
+    "aad": "nm1|check",
+    "nonceBytes": 12,
+    "wireBytes": 39
+  },
+  "event": {
+    "aadPrefix": "nm1",
+    "noncePrefixBytes": 4,
+    "counterBytes": 8,
+    "paddingBuckets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ]
+  },
+  "vectors": [
+    {
+      "name": "standard",
+      "secret": "correct horse battery staple",
+      "normalizedSecret": "correct horse battery staple",
+      "salt": "BdNAP3Xoge0C1vQgYyDEEw",
+      "iterations": 600000,
+      "masterKey": "nzVOoCvqb09LX8RrbQCMSaV7JiIGsJ4NTzRLE9-T3OQ",
+      "checkKey": "UaDTCfN_hc_mohNk5WgI9npYs2BMf_Wc4Kh9KuPus1o",
+      "eventsKey": "M5ZpSmrcmKghR-qMSNuOdgUS-mMl1R7fgNoYMaR-Ebs",
+      "check": {
+        "nonce": "BdMy-Hb1UdEubkdJ",
+        "ct": "trxCbox77kv5sIZ0rYTgoBu8_WQkXxNg6NGM",
+        "wire": "BdMy-Hb1UdEubkdJtrxCbox77kv5sIZ0rYTgoBu8_WQkXxNg6NGM"
+      },
+      "events": [
+        {
+          "name": "posted-seq1",
+          "code": "K7M2Q9XD",
+          "prefix": "mloe0w",
+          "seq": 1,
+          "nonce": "mloe0wAAAAAAAAAB",
+          "aad": "nm1|K7M2Q9XD|1",
+          "plaintextJson": "{\"kind\":\"posted\",\"id\":\"0|com.example.chat|42|null|10001\",\"pkg\":\"com.example.chat\",\"app\":\"Example Chat\",\"title\":\"Alice\",\"text\":\"Are we still on for lunch?\",\"ts\":1765800000000,\"hidden\":false}",
+          "plaintext": "eyJraW5kIjoicG9zdGVkIiwiaWQiOiIwfGNvbS5leGFtcGxlLmNoYXR8NDJ8bnVsbHwxMDAwMSIsInBrZyI6ImNvbS5leGFtcGxlLmNoYXQiLCJhcHAiOiJFeGFtcGxlIENoYXQiLCJ0aXRsZSI6IkFsaWNlIiwidGV4dCI6IkFyZSB3ZSBzdGlsbCBvbiBmb3IgbHVuY2g_IiwidHMiOjE3NjU4MDAwMDAwMDAsImhpZGRlbiI6ZmFsc2V9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
+          "ct": "I2L4u0f9MyTYGUdwdRblA_d5Mb6KwNJKFbQe3NF4rbLE1wgwqqqj1PEqGesccrREZ5cS-5-SeYsGVUmOdWlyipKl6BSxJapVsDad96pKTh-xuvvegQ1aGZHW7I4tiezb3DuuyQc3shxR7l8eQDNFdgaJ6ioK2q9ayF4u08qkFIXrKrckrPvN6Ntt_Hrj-rIhlmceA-kSw0B3sC6c49CzzD5cXgHQRKB8gW86sLk58aXga7es8Hd0GfCjmMl1QzeD_hjiDTc5n5swgvqvBQeLZl-W8XKTfIiik5P5m9fYcWGoJW0LMhuMwSUrrlvq3j7RzB-WPCP4whHJJR113SGpbSq5VgOYx1kzCwPSV0HI7W0"
+        },
+        {
+          "name": "updated-seq2",
+          "code": "K7M2Q9XD",
+          "prefix": "mloe0w",
+          "seq": 2,
+          "nonce": "mloe0wAAAAAAAAAC",
+          "aad": "nm1|K7M2Q9XD|2",
+          "plaintextJson": "{\"kind\":\"updated\",\"id\":\"0|com.example.chat|42|null|10001\",\"pkg\":\"com.example.chat\",\"app\":\"Example Chat\",\"title\":\"Alice\",\"text\":\"Are we still on for lunch at 12:30?\",\"ts\":1765800005000,\"hidden\":false}",
+          "plaintext": "eyJraW5kIjoidXBkYXRlZCIsImlkIjoiMHxjb20uZXhhbXBsZS5jaGF0fDQyfG51bGx8MTAwMDEiLCJwa2ciOiJjb20uZXhhbXBsZS5jaGF0IiwiYXBwIjoiRXhhbXBsZSBDaGF0IiwidGl0bGUiOiJBbGljZSIsInRleHQiOiJBcmUgd2Ugc3RpbGwgb24gZm9yIGx1bmNoIGF0IDEyOjMwPyIsInRzIjoxNzY1ODAwMDA1MDAwLCJoaWRkZW4iOmZhbHNlfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
+          "ct": "SbuU8c7XWOVcHv71dBBHd_ECn8di-qRe9-qbEOdOi0wyN-ykL53H1R_k4JNjD4hAGGQjyzGPHccSPUtxctExPNNGwAHMtBE-0uB9pD1d0O-u6Xuag-ggU0W2H9-XBT534-KHtXfq0RUcP26m6L_IfQgSbBC7vVdgQw_8irGU2x45J7-rCT-nzhDaCvh9hQVYBmLZAXEUnbJx0qmVIJw5q1PNkYqg_VmrKCAxcASSaV2VI1My2o4vyBShHlMIvRFChS1F6QghV19Rs130LHskcUCNYSms5N5Pqdce_yoNOP7mig4spijBB29To1F1Tcl0ipRSwBBU56ipOsiSXSDi_-yx2_pKblRCkKX9gEdF78s"
+        },
+        {
+          "name": "removed-seq3",
+          "code": "K7M2Q9XD",
+          "prefix": "mloe0w",
+          "seq": 3,
+          "nonce": "mloe0wAAAAAAAAAD",
+          "aad": "nm1|K7M2Q9XD|3",
+          "plaintextJson": "{\"kind\":\"removed\",\"id\":\"0|com.example.chat|42|null|10001\",\"pkg\":\"com.example.chat\",\"app\":\"Example Chat\",\"title\":\"\",\"text\":\"\",\"ts\":1765800010000,\"hidden\":false}",
+          "plaintext": "eyJraW5kIjoicmVtb3ZlZCIsImlkIjoiMHxjb20uZXhhbXBsZS5jaGF0fDQyfG51bGx8MTAwMDEiLCJwa2ciOiJjb20uZXhhbXBsZS5jaGF0IiwiYXBwIjoiRXhhbXBsZSBDaGF0IiwidGl0bGUiOiIiLCJ0ZXh0IjoiIiwidHMiOjE3NjU4MDAwMTAwMDAsImhpZGRlbiI6ZmFsc2V9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
+          "ct": "ziWeqkNOJN0v6Mk45oAyjr02ePjIzGp0kfNj-d3me5bL0CO1SEo7hRkPtlqrO-tLT3R0RlKWYgv4iFnrnt2RmHcvIeyUGv-1lU6w9kvr24CUs2GqoAbURTIcoqse0TL2yrGk4fVr0SUrxD3Gupy2icQLTF_lPX-M-hpgWEq1i2Hbiyn_3x61OXb7LJyZpwMf_Wk6rg2P2rFA8Amiy7k8wXwqj2-40dY-pBmw1e-JlxqiAd7aI4iGLGSTa-dDoBsFmscA3yPSc0ykXpl7BGqMVNdqWY0IFBqWi6qH-ZHOJ7EuGrbfvsHxVOf-c4OjOcfMtxN9pK7nQ2ogV9SkMERQXcOQNQkX9hd-j7RUFlts1JI"
+        },
+        {
+          "name": "hidden-seq1042",
+          "code": "K7M2Q9XD",
+          "prefix": "mloe0w",
+          "seq": 1042,
+          "nonce": "mloe0wAAAAAAAAQS",
+          "aad": "nm1|K7M2Q9XD|1042",
+          "plaintextJson": "{\"kind\":\"posted\",\"id\":\"0|com.example.bank|7|null|10002\",\"pkg\":\"com.example.bank\",\"app\":\"Example Bank\",\"title\":\"\",\"text\":\"\",\"ts\":1765800100000,\"hidden\":true}",
+          "plaintext": "eyJraW5kIjoicG9zdGVkIiwiaWQiOiIwfGNvbS5leGFtcGxlLmJhbmt8N3xudWxsfDEwMDAyIiwicGtnIjoiY29tLmV4YW1wbGUuYmFuayIsImFwcCI6IkV4YW1wbGUgQmFuayIsInRpdGxlIjoiIiwidGV4dCI6IiIsInRzIjoxNzY1ODAwMTAwMDAwLCJoaWRkZW4iOnRydWV9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
+          "ct": "FhLNHeSa7O9NLtPEDysIsN1v7lo62mwkYRgoq1PIldCCwrtwVoO8I6eAYL7txjQNBm9HRdT88r5kHBQzzQMdXD2rsc4y-5MW9_5wJe3TZ8oImmMCbGtws1OULcFHEsIiEzlbnUCgy__1tiaTx7GPB6T4U3lcv9676QyysOWy3i9h2efOM-ULMmXV18TbQ90Wg4R4l8Imsg59flzRm1406wqkhQ_qX-Eh5McAo-BtKs1EUe9G43qXXN-4GI3cSN8uZv6FXkxsVpSx3mlODkOqoKTBASPYubBomYwntvz04v2xVODGo1jSIxL7EoKQWmqKew6nZ7m2tZwL3SoZpqj2z0wyywVOA_xj5u34YMy1dxU"
+        }
+      ]
+    },
+    {
+      "name": "unicode-nfkc",
+      "secret": "ﬁle café １２３ 🔐",
+      "normalizedSecret": "file café 123 🔐",
+      "salt": "M9Ni1KbkCqBLsy91prGXEg",
+      "iterations": 600000,
+      "masterKey": "dXep94JMe9QOWQewWOKdtSQ-cuZaOy5D40Sew6ZTPQ8",
+      "checkKey": "X2AEtYshuB14f9_WPRP9aIOfEGcIBmSrHsoa5pON_jE",
+      "eventsKey": "gEukJYJbiQaNTXMe9MYze8__jWqLucTfcdGP_KnuGk8",
+      "check": {
+        "nonce": "9wPI5iZCciMA907n",
+        "ct": "ZHCKTQ1mvs8oUL4BRYiaEda0eriLujIUmY3_",
+        "wire": "9wPI5iZCciMA907nZHCKTQ1mvs8oUL4BRYiaEda0eriLujIUmY3_"
+      },
+      "events": [
+        {
+          "name": "unicode-posted-seq7",
+          "code": "H4T8W3NP",
+          "prefix": "kJRmLw",
+          "seq": 7,
+          "nonce": "kJRmLwAAAAAAAAAH",
+          "aad": "nm1|H4T8W3NP|7",
+          "plaintextJson": "{\"kind\":\"posted\",\"id\":\"0|com.example.notes|9|null|10003\",\"pkg\":\"com.example.notes\",\"app\":\"Notes 📝\",\"title\":\"Café ☕\",\"text\":\"ﬁle １２３ — こんにちは\",\"ts\":1765800200000,\"hidden\":false}",
+          "plaintext": "eyJraW5kIjoicG9zdGVkIiwiaWQiOiIwfGNvbS5leGFtcGxlLm5vdGVzfDl8bnVsbHwxMDAwMyIsInBrZyI6ImNvbS5leGFtcGxlLm5vdGVzIiwiYXBwIjoiTm90ZXMg8J-TnSIsInRpdGxlIjoiQ2Fmw6kg4piVIiwidGV4dCI6Iu-sgWxlIO-8ke-8ku-8kyDigJQg44GT44KT44Gr44Gh44GvIiwidHMiOjE3NjU4MDAyMDAwMDAsImhpZGRlbiI6ZmFsc2V9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
+          "ct": "O3JpuQvLsyOg6d65F1v7s67kMo1qOwsBHe0qQ4enOVoQ-OyzoeZBFj4Hj50Gma4tXT7QsaRbMq3el0vqs1B7FAIZJI2cOAA3THNz2VLxJQ33ihSblUZw_iqRVZhmEvypbmOeSNj1sk03SsGadpE5B8AOCi1_q30_oMz8JVarRpMMqWhJl2RUOMjB-NUOICbiDr70oWO2I7oueijahDVktlwuBvfRQivDYawWQI4SliWjh4mTzlL6RIw55RmA6fHUGEye6PrzaS_ac12zcUca0jVK5a6garUYDED3zOfwR1NgKedXLNQSGSLOuOck4oqGwqLDJVWJDFzKDCezHaWd2JfvHY6Xmd_ckwkAmkNt-oY"
+        }
+      ]
+    }
+  ]
+}

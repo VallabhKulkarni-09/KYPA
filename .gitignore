@@ -1,0 +1,42 @@
+# Node
+node_modules/
+npm-debug.log*
+.npm/
+dist/
+
+# Java / Kotlin / Gradle
+.gradle/
+**/build/
+*.class
+*.jar.tmp
+local.properties
+
+# Flutter / Dart / Android
+.dart_tool/
+.flutter-plugins
+.packages
+.pub-cache/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+# Documentation (kept locally, not committed)
+*.md
+.DS_Store
+
+# Logs / temp
+*.log
+/tmp/

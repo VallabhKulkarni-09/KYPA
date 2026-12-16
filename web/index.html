@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Notification Mirror</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">End-to-end encrypted</p>
+        <h1>Notification Mirror</h1>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
+    </header>
+
+    <section id="landing" class="panel" hidden>
+      <h2>Open a mirror session</h2>
+      <p>Enter the code shown on your phone. The secret is entered here, on this computer, and is never sent to the server.</p>
+      <form id="code-form" class="stack" novalidate>
+        <label for="code-input">Session code</label>
+        <input id="code-input" name="code" inputmode="text" autocomplete="off" spellcheck="false" placeholder="K7M2-Q9XD" maxlength="9">
+        <button type="submit">Open session</button>
+      </form>
+      <p id="landing-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="pair" class="panel" hidden>
+      <p class="eyebrow">Session <strong id="pair-code">—</strong></p>
+      <h2>Enter your secret message</h2>
+      <p>Type the same secret you entered on your phone. It stays in this browser tab and is used to decrypt the feed.</p>
+      <form id="secret-form" class="stack" novalidate>
+        <label for="secret-input">Secret message</label>
+        <input id="secret-input" name="secret" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="10" required>
+        <p class="hint">At least 10 characters. Use the passphrase generator on your phone if you need one.</p>
+        <div class="button-row">
+          <button id="secret-submit" type="submit">Decrypt feed</button>
+          <button id="secret-cancel" class="secondary" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+      <p id="pair-error" class="error" role="alert"></p>
+      <div class="derive-row">
+        <p id="derive-status" class="hint" role="status" aria-live="polite"></p>
+        <progress id="derive-progress" class="derive-progress" max="1" hidden></progress>
+      </div>
+    </section>
+
+    <section id="feed-panel" class="panel" hidden>
+      <div class="feed-head">
+        <div>
+          <p class="eyebrow">Live feed <strong id="feed-code">—</strong></p>
+          <p id="phone-state" class="phone-state">Waiting for the phone…</p>
+        </div>
+        <div class="feed-meta">
+          <p id="viewer-count"></p>
+          <p id="session-timer"></p>
+        </div>
+      </div>
+      <ul id="feed" class="feed" aria-live="polite"></ul>
+      <p id="empty-feed" class="empty">Notifications will appear here as they arrive.</p>
+    </section>
+  </main>
+</body>
+</html>

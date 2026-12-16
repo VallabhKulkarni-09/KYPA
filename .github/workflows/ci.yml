@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  crypto-vectors-node:
+    name: Crypto vectors (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Check shared vectors match generator
+        run: node shared/tools/generate-vectors.mjs --check
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Run Node and server tests
+        run: npm test --prefix server
+
+  web-e2e-browser:
+    name: Web E2E (headless Chrome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Run browser pairing and feed test
+        run: npm run test:browser --prefix server
+
+  crypto-vectors-browser:
+    name: Crypto vectors (browser WebCrypto)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Run browser crypto vector tests in headless Chrome
+        run: node web/test/run-browser-vectors.mjs
+
+  crypto-vectors-kotlin:
+    name: Crypto vectors (Kotlin/JVM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6.5.0
+      - name: Run Kotlin crypto vector tests
+        run: ./gradlew test
+        working-directory: shared/kotlin
+
+  # Future jobs: load/fuzz tests, web lint/CSP checks, Flutter analyze/test and
+  # signed APK build (Phase 2+).
