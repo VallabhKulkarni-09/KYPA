@@ -33,8 +33,9 @@ android/local.properties
 .idea/
 .vscode/
 *.swp
-# Documentation (kept locally, not committed)
-*.md
+# Progress/status reports (kept locally, not committed). Developer docs are committed.
+docs/phase-*-report.md
+docs/project-report.md
 .DS_Store
 
 # Logs / temp

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Notification Mirror</string>
+    <string name="listener_label">Notification Mirror</string>
+    <string name="fgs_channel">Mirroring session</string>
+    <string name="fgs_connecting">Mirroring · Connecting</string>
+    <string name="fgs_code">Mirroring · %1$s</string>
+    <string name="fgs_reconnecting">Reconnecting</string>
+    <string name="fgs_disconnect">Disconnect</string>
+    <plurals name="fgs_viewers">
+        <item quantity="one">%d viewer</item>
+        <item quantity="other">%d viewers</item>
+    </plurals>
+    <string name="fgs_subtype">Mirrors notifications the user allowed to the user\'s own browser session, end-to-end encrypted, until the user disconnects or the session lifetime (max 24 h) ends.</string>
+</resources>

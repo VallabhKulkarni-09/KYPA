@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Requirement 18.5: no cleartext traffic for any domain, in every build type.
+     There is intentionally no <debug-overrides> or <domain-config> that relaxes this. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,42 @@
+name: Set up Flutter and the Android SDK
+description: >
+  Installs the pinned Flutter stable SDK (checksum verified), the Android SDK packages the
+  app needs, and writes android/android/local.properties.
+inputs:
+  flutter-version:
+    description: Pinned Flutter stable version (see android/pubspec.yaml)
+    default: '3.50.3'
+  flutter-sha256:
+    description: SHA-256 of flutter_linux_<version>-stable.tar.xz from the official releases manifest
+    default: '2e33e549e2dc61593bad95296ca55da2bae072c2d84e9c010d80a982037364ce'
+runs:
+  using: composite
+  steps:
+    - name: Install Flutter ${{ inputs.flutter-version }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        archive="flutter_linux_${{ inputs.flutter-version }}-stable.tar.xz"
+        curl -fsSL -o "$RUNNER_TEMP/$archive" \
+          "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/$archive"
+        echo "${{ inputs.flutter-sha256 }}  $RUNNER_TEMP/$archive" | sha256sum -c -
+        tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+        git config --global --add safe.directory "$RUNNER_TEMP/flutter"
+        "$RUNNER_TEMP/flutter/bin/flutter" --disable-analytics
+        "$RUNNER_TEMP/flutter/bin/flutter" --version
+    - name: Install Android SDK packages
+      shell: bash
+      run: |
+        set -euo pipefail
+        sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        yes | "$sdkmanager" --licenses > /dev/null
+        "$sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" "platform-tools" > /dev/null
+    - name: Write local.properties
+      shell: bash
+      run: |
+        printf 'flutter.sdk=%s\nsdk.dir=%s\n' "$RUNNER_TEMP/flutter" "$ANDROID_HOME" > android/android/local.properties
+    - name: Fetch Dart packages
+      shell: bash
+      working-directory: android
+      run: flutter pub get
