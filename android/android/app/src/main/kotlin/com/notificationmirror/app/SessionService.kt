@@ -70,7 +70,14 @@ class SessionService : Service() {
         SafeLog.event("session start requested")
     }
 
+    private var lastLoggedState: SessionState? = null
+
     private fun onStatus(s: StatusSnapshot) {
+        // State names only (fixed strings); used to time PBKDF2 on devices (Req 21.4).
+        if (s.state != lastLoggedState) {
+            lastLoggedState = s.state
+            SafeLog.event("state ${s.state.wire}")
+        }
         when (s.state) {
             SessionState.Ended -> {
                 SafeLog.event("session ended")

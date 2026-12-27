@@ -1,0 +1,30 @@
+# Render Blueprint for the relay + web client (server/ serves web/ too).
+# Render dashboard: New > Blueprint > pick this repository.
+# The service URL becomes https://<name>.onrender.com. Build the Android app against
+# that host: ./gradlew assembleRelease -Pnm.relayHost=<name>.onrender.com
+services:
+  - type: web
+    name: kypa-relay
+    runtime: node
+    # Free instances sleep after 15 min without inbound traffic and restart on the next
+    # request. A restart drops every room (state is in memory only). Use a paid instance
+    # for sessions that must survive quiet hours.
+    plan: free
+    region: frankfurt
+    # Dev dependencies (typescript) are needed for the build even with NODE_ENV=production.
+    buildCommand: npm ci --prefix server --include=dev && npm run build --prefix server
+    startCommand: node server/dist/server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_LEVEL
+        value: info
+      # TRUST_PROXY is left unset on purpose. With it set, the server would trust a
+      # client-supplied X-Forwarded-For value for rate limiting. Without it, all clients
+      # share one rate-limit bucket (the proxy address). That is fine for personal use.

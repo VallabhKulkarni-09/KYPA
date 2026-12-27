@@ -39,6 +39,18 @@ resolve. Set the real host (no scheme):
 
 The app uses `https://<host>` and `wss://<host>/ws` only.
 
+## Installable APK
+
+```
+./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g \
+  -Ptarget-platform=android-arm64 -Pnm.relayHost=<host> :app:assembleRelease
+```
+
+The output is `../build/app/outputs/apk/release/app-release.apk` (arm64, about 18 MB, R8
+shrinking on). It is signed with the local debug key, which is enough for sideloading.
+Later updates must be signed with the same key, or you must uninstall first. The memory
+flags keep the build within an 8 GB machine.
+
 ## Build and test
 
 Run from `android/android` with `ANDROID_HOME` and `JAVA_HOME` set, after

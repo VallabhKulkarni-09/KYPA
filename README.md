@@ -13,29 +13,17 @@ The authoritative product design is
 
 ## Status
 
-Phase 0 (repo, CI skeleton, shared crypto vectors) and Phase 1 (relay server and web
-client with a fake phone sender) are complete locally:
-
-- Node reference generator and crypto tests pass.
-- Browser WebCrypto vectors run in real headless Chrome/Chromium and pass.
-- Server unit/integration tests cover pairing, wrong secret, reload buffer, phone
-  reconnect, viewer limit, expiry, rate limits, invalid frames and session deletion.
-- An end-to-end browser test drives the real web client in headless Chrome against the
-  real server and fake phone.
-- Kotlin/JVM implementation tests pass.
-
-See [`docs/project-report.md`](docs/project-report.md) for the cumulative report of
-everything built so far, and [`docs/phase-0-report.md`](docs/phase-0-report.md) /
-[`docs/phase-1-report.md`](docs/phase-1-report.md) for per-phase detail and what is still
-unverified.
-
-Phase 2 is in progress. The first step is the native Kotlin capture test in
-[`android/capture-test/`](android/capture-test/README.md) (minimal listener and
-on-screen diagnostics, no logs or disk). It builds with JDK 21/Android SDK 37, passes
-Android lint locally, and has been smoke-tested on a local API 37 emulator, but has
-**not** been run on a physical device yet; the S24 was not attached. Findings will be
-recorded in [`docs/android17-findings.md`](docs/android17-findings.md). The Flutter
-product app has not been created yet.
+- **Relay server and web client** (`server/`, `web/`): done and tested. Covers pairing,
+  wrong secret, reload buffer, phone reconnect, limits, expiry and deletion. The
+  end-to-end browser test uses headless Chrome.
+- **Android app** (`android/`): Flutter UI plus a Kotlin native layer. Implemented to the
+  spec in `.kiro/specs/android-mirror-app/`. Covered by JVM unit and property tests, a JVM
+  host test against the real relay, Flutter widget tests and instrumented tests on an
+  API 37 emulator. See `android/README.md`.
+- **Not tested on a physical device yet.** The S24 checklist is task 18.2. Results go in
+  [`docs/device-test-report-android-mirror-app.md`](docs/device-test-report-android-mirror-app.md).
+- **CI:** every job in `.github/workflows/ci.yml` passes on push. The emulator job runs
+  only when started manually.
 
 ## Repository layout
 
@@ -43,14 +31,17 @@ product app has not been created yet.
 server/                 Node relay (src/, test/, tools/) and Node crypto vector tests
 web/                    Static web client and browser crypto tests
 android/
+  lib/, test/           Flutter UI and widget tests
+  android/              Gradle project: app (Kotlin native layer) and helper-test-app
   capture-test/         Native Kotlin Android 17 capture test (diagnostic probe)
-  README.md             Flutter app notes (Flutter project not created yet)
+  README.md             Android build, test and relay-host notes
 shared/
   protocol.md           Single source of truth for wire protocol and crypto
   crypto-vectors.json   Public cross-platform test vectors
   tools/generate-vectors.mjs
   kotlin/               Kotlin/JVM crypto verifier (Gradle project)
-docs/                   Decisions and phase reports
+docs/                   Decisions, Android 17 findings, device test report
+render.yaml             Render Blueprint for the relay
 .github/workflows/ci.yml
 ```
 
@@ -78,6 +69,20 @@ Server configuration is environment-only: `HOST`, `PORT`, `LOGGING` (`true`/`fal
 `LOG_LEVEL`, `NODE_ENV=production` (adds HSTS and a production CSP) and `TRUST_PROXY`
 (`true` or `loopback`) when running behind a local reverse proxy such as Caddy. Numeric
 limits and TTLs live in `server/src/config.ts`.
+
+## Deploy the relay (Render)
+
+`render.yaml` deploys `server/` as one Render web service. That service also serves the web
+client. In the Render dashboard, choose New > Blueprint and pick this repository. Render
+then gives the service a URL such as `https://kypa-relay.onrender.com`.
+
+Build the app against that host. The host is fixed at build time:
+`./gradlew assembleRelease -Pnm.relayHost=kypa-relay.onrender.com` (see `android/README.md`).
+
+The relay keeps rooms in memory only. Every restart or redeploy ends all sessions.
+Render's free plan also sleeps after 15 minutes without inbound traffic. Vercel does not
+fit this server: its functions are short-lived and cannot hold the relay's WebSocket
+connections.
 
 ## Verify locally
 

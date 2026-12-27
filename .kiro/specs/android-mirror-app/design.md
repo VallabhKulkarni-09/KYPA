@@ -1044,10 +1044,11 @@ earlier in the same session; `removed` events carry empty title/text.
 
 ### Property 8: Kind
 
-The first sent event for a key in a session is `posted`; later ones are
-`updated`.
+While a key is in `Sent_Keys`, a sent event for it is `updated`; otherwise it is
+`posted`. So the first sent event for a key in a session is `posted`, and a key evicted
+from the 1,000-entry LRU and posted again is `posted` again (Requirement 10.7).
 
-**Validates: Requirements 10.1, 10.2, 10.3, 10.8**
+**Validates: Requirements 10.1, 10.2, 10.3, 10.6, 10.7, 10.8**
 
 ### Property 9: Ordering
 
@@ -1216,6 +1217,30 @@ JVM integration test against the Node relay, and the existing capture-test build
 - **Sideloaded APK on Android 13+**: Notification Access may be blocked by "restricted
   settings" until the user allows it from the app info page. Onboarding explains this. The
   exact flow on the S24 is unverified.
+
+## Implementation notes (differences from the sketches above)
+
+The code follows this design. Where the pseudocode above was only a sketch, the code does
+the following:
+
+- `buildPlaintext` returns `BuildResult.Built(event)` or `BuildResult.Oversized` instead of
+  throwing, and `Decision` has a third case, `Decision.Oversized`. The controller counts
+  one drop for it (tasks.md Notes, "oversized events counted twice").
+- `SessionConfig` also holds `pairingWindowMs = 600_000` (OQ-3), `maxAppChars = 100` and
+  `maxPlaintextBytes = 8192`.
+- `SessionController` takes `RoomApi` and `HostSocketFactory` providers. They are
+  constructed at each start, so a rejected relay URL ends the start with `CreateFailed`
+  instead of crashing (Requirement 18.3). `HostSocket` is the interface that `MirrorSocket`
+  implements, and tests fake it.
+- The listener calls `onNotificationPosted(raw, parsed, filters)` and
+  `onNotificationRemoved(raw)` on the controller. Filtering runs on the session executor,
+  so `Sent_Keys` is never touched from two threads.
+- OkHttp 5.5.1 fails a WebSocket when a ping is not answered before the next ping
+  (`RealWebSocket.writePingFrame`), so there is no separate pong watchdog (Req 14.6).
+- The foreground service type is `specialUse` (OQ-4). The sources are in
+  `docs/decisions.md`. It is not tested on a device.
+- `start` checks its rejections in this order: `already_running`, `invalid_ttl`,
+  `invalid_secret`, then `listener_not_granted`.
 
 ## Scope
 
