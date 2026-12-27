@@ -74,10 +74,10 @@ limits and TTLs live in `server/src/config.ts`.
 
 `render.yaml` deploys `server/` as one Render web service. That service also serves the web
 client. In the Render dashboard, choose New > Blueprint and pick this repository. Render
-then gives the service a URL such as `https://kypa-relay.onrender.com`.
+then gives the service a URL such as `https://kypa.onrender.com`.
 
 Build the app against that host. The host is fixed at build time:
-`./gradlew assembleRelease -Pnm.relayHost=kypa-relay.onrender.com` (see `android/README.md`).
+`./gradlew assembleRelease -Pnm.relayHost=kypa.onrender.com` (see `android/README.md`).
 
 The relay keeps rooms in memory only. Every restart or redeploy ends all sessions.
 Render's free plan also sleeps after 15 minutes without inbound traffic. Vercel does not

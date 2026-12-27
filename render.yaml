@@ -1,10 +1,10 @@
 # Render Blueprint for the relay + web client (server/ serves web/ too).
 # Render dashboard: New > Blueprint > pick this repository.
-# The service URL becomes https://<name>.onrender.com. Build the Android app against
+# The service URL becomes https://<name>.onrender.com (live: https://kypa.onrender.com). Build the Android app against
 # that host: ./gradlew assembleRelease -Pnm.relayHost=<name>.onrender.com
 services:
   - type: web
-    name: kypa-relay
+    name: kypa
     runtime: node
     # Free instances sleep after 15 min without inbound traffic and restart on the next
     # request. A restart drops every room (state is in memory only). Use a paid instance

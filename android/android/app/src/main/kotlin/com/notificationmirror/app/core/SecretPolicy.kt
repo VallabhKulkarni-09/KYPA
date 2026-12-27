@@ -28,21 +28,23 @@ object SecretPolicy {
     }
 }
 
-internal fun loadResourceLines(name: String): List<String> {
-    val stream =
-        SecretPolicy::class.java.getResourceAsStream(name)
-            ?: error("missing bundled resource $name")
-    return stream.bufferedReader(Charsets.UTF_8).use { reader ->
+/**
+ * Bundled resources live at this absolute path. Never resolve them relative to a class:
+ * R8 renames and repackages classes in release builds, which would change the lookup path.
+ */
+private const val RESOURCE_DIR = "/com/notificationmirror/app/core/"
+
+private fun openResource(name: String) =
+    SecretPolicy::class.java.getResourceAsStream(RESOURCE_DIR + name)
+        ?: error("missing bundled resource $name")
+
+internal fun loadResourceLines(name: String): List<String> =
+    openResource(name).bufferedReader(Charsets.UTF_8).use { reader ->
         reader.readLines().filter { it.isNotEmpty() }
     }
-}
 
-internal fun loadResourceText(name: String): String {
-    val stream =
-        SecretPolicy::class.java.getResourceAsStream(name)
-            ?: error("missing bundled resource $name")
-    return stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-}
+internal fun loadResourceText(name: String): String =
+    openResource(name).bufferedReader(Charsets.UTF_8).use { it.readText() }
 
 object Licences {
     val text: String by lazy { loadResourceText("licences.txt") }
