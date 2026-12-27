@@ -30,7 +30,9 @@ runs:
       run: |
         set -euo pipefail
         sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-        yes | "$sdkmanager" --licenses > /dev/null
+        # `yes` is killed by SIGPIPE (exit 141) when sdkmanager stops reading, which fails the
+        # step under pipefail. Feed it through process substitution instead of a pipe.
+        "$sdkmanager" --licenses < <(yes) > /dev/null
         "$sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" "platform-tools" > /dev/null
     - name: Write local.properties
       shell: bash
